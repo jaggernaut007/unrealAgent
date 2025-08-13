@@ -1,0 +1,92 @@
+{
+  "rooms": [
+    {
+      "id": "room1",
+      "name": "Cosy Loft",
+      "type": "loft",
+      "dimensions": {
+        "width": 400.0,
+        "length": 500.0,
+        "height": 250.0
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "bed1",
+      "name": "Bed",
+      "type": "bed",
+      "parent_id": null,
+      "room_id": "room1",
+      "dimensions": {
+        "width": 200.0,
+        "length": 160.0,
+        "height": 50.0
+      },
+      "position": {
+        "x": 100.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "anchor": "floor"
+    },
+    {
+      "id": "table1",
+      "name": "Bedside Table",
+      "type": "table",
+      "parent_id": null,
+      "room_id": "room1",
+      "dimensions": {
+        "width": 50.0,
+        "length": 50.0,
+        "height": 75.0
+      },
+      "position": {
+        "x": 175.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "anchor": "floor"
+    },
+    {
+      "id": "lamp1",
+      "name": "Rocket-shaped Lamp",
+      "type": "lamp",
+      "parent_id": "table1",
+      "room_id": "room1",
+      "dimensions": {
+        "width": 30.0,
+        "length": 30.0,
+        "height": 60.0
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 75.0
+      },
+      "anchor": "parent_top"
+    }
+  ],
+  "special_features": [
+    {
+      "id": "feature1",
+      "type": "skylight",
+      "room_id": "room1",
+      "position": {
+        "x": 200.0,
+        "y": 250.0,
+        "z": 250.0
+      },
+      "dimensions": {
+        "width": 100.0,
+        "length": 150.0,
+        "height": 5.0
+      }
+    }
+  ]
+}

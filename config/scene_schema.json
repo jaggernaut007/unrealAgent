@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Scene Graph Schema",
+  "type": "object",
+  "properties": {
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["bedroom", "kitchen", "livingroom", "bathroom", "loft", "office"] },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "width": { "type": "number", "minimum": 0 },
+              "length": { "type": "number", "minimum": 0 },
+              "height": { "type": "number", "minimum": 0 }
+            },
+            "required": ["width", "length", "height"]
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "z": { "type": "number" }
+            },
+            "required": ["x", "y", "z"]
+          }
+        },
+        "required": ["id", "name", "type", "dimensions", "position"]
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["bed", "table", "chair", "lamp", "sofa", "desk", "bookshelf", "cabinet"] },
+          "parent_id": { "type": ["string", "null"] },
+          "room_id": { "type": "string" },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "width": { "type": "number", "minimum": 0 },
+              "length": { "type": "number", "minimum": 0 },
+              "height": { "type": "number", "minimum": 0 }
+            },
+            "required": ["width", "length", "height"]
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "z": { "type": "number" }
+            },
+            "required": ["x", "y", "z"]
+          },
+          "anchor": { "type": "string", "enum": ["floor", "ceiling", "wall_north", "wall_south", "wall_east", "wall_west", "parent_top", "parent_side"] }
+        },
+        "required": ["id", "name", "type", "room_id", "dimensions", "position"]
+      }
+    },
+    "special_features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["skylight", "window", "door", "fireplace"] },
+          "room_id": { "type": "string" },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "z": { "type": "number" }
+            },
+            "required": ["x", "y", "z"]
+          },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "width": { "type": "number", "minimum": 0 },
+              "length": { "type": "number", "minimum": 0 },
+              "height": { "type": "number", "minimum": 0 }
+            },
+            "required": ["width", "length", "height"]
+          }
+        },
+        "required": ["id", "type", "room_id", "position", "dimensions"]
+      }
+    }
+  },
+  "required": ["rooms", "objects", "special_features"]
+}
